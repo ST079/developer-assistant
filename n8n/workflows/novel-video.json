@@ -1,0 +1,1439 @@
+{
+ "id": "NovelVideoClaude",
+ "name": "Novel to Story Video (Gemini)",
+ "nodes": [
+  {
+   "parameters": {
+    "formTitle": "Novel to story video",
+    "formDescription": "Paste the link to a web-novel chapter (Royal Road, NovelBin, FreeWebNovel, Wuxiaworld, a translator blog, ...). The chapter text is downloaded, Gemini turns it into scenes with narration, every scene is drawn with the same faces for each character, a Gemini or Kokoro voice reads it and ffmpeg renders the video. Use the same novel title for every chapter of a novel: its characters then keep their looks from video to video.",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Chapter link",
+       "placeholder": "https://www.royalroad.com/fiction/.../chapter/..."
+      },
+      {
+       "fieldLabel": "Chapters to include",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "1 (just this chapter)"
+         },
+         {
+          "option": "2"
+         },
+         {
+          "option": "3"
+         },
+         {
+          "option": "4"
+         },
+         {
+          "option": "5"
+         },
+         {
+          "option": "8"
+         },
+         {
+          "option": "10"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Novel title",
+       "placeholder": "Optional: read from the page if empty. Keep it the same for every chapter."
+      },
+      {
+       "fieldLabel": "Or paste the chapter text",
+       "fieldType": "textarea",
+       "placeholder": "Only if the site blocks downloads: paste the chapter here (the link is then just for the credits)."
+      },
+      {
+       "fieldLabel": "Narration style",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Detailed recap"
+         },
+         {
+          "option": "Full story narration"
+         },
+         {
+          "option": "Quick recap"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Art style",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Manhwa / webtoon"
+         },
+         {
+          "option": "Anime"
+         },
+         {
+          "option": "Fantasy painting"
+         },
+         {
+          "option": "Cinematic realistic"
+         },
+         {
+          "option": "Dark ink"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Image engine",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Local ComfyUI (FLUX.2 klein on this Mac, same faces in every scene)"
+         },
+         {
+          "option": "Pollinations (free cloud, no setup, slower, faces vary more)"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Narration language",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "English"
+         },
+         {
+          "option": "Hindi (हिन्दी)"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Video format",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "16:9 (YouTube video)"
+         },
+         {
+          "option": "9:16 (Shorts / TikTok / Reels)"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Narrator voice",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Gemini Charon (informative male)"
+         },
+         {
+          "option": "Gemini Fenrir (energetic male, Hindi & English)"
+         },
+         {
+          "option": "Gemini Orus (firm male)"
+         },
+         {
+          "option": "Gemini Iapetus (clear male)"
+         },
+         {
+          "option": "Gemini Puck (upbeat male)"
+         },
+         {
+          "option": "Gemini Kore (firm female)"
+         },
+         {
+          "option": "Gemini Leda (youthful female)"
+         },
+         {
+          "option": "Gemini Zephyr (bright female)"
+         },
+         {
+          "option": "Kokoro am_onyx (US male, deep, local)"
+         },
+         {
+          "option": "Kokoro am_michael (US male, local)"
+         },
+         {
+          "option": "Kokoro bm_george (UK male, local)"
+         },
+         {
+          "option": "Kokoro af_heart (US female, local)"
+         },
+         {
+          "option": "Kokoro hm_omega (Hindi male, local)"
+         },
+         {
+          "option": "Kokoro hf_alpha (Hindi female, local)"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Voice speed",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "1.0 (normal)"
+         },
+         {
+          "option": "1.1 (a bit faster)"
+         },
+         {
+          "option": "1.2 (fast)"
+         },
+         {
+          "option": "0.9 (slower)"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Upload to YouTube",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "No, just save the MP4"
+         },
+         {
+          "option": "Yes, upload as private"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Subtitles",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Burned into the video"
+         },
+         {
+          "option": "Separate .srt file only"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Background music",
+       "fieldType": "dropdown",
+       "fieldOptions": {
+        "values": [
+         {
+          "option": "Soft ambient (built in)"
+         },
+         {
+          "option": "Random track from my music folder"
+         },
+         {
+          "option": "None"
+         }
+        ]
+       },
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Notes for the narrator",
+       "fieldType": "textarea",
+       "placeholder": "Optional: what to emphasise, how a character looks, names to spell a certain way"
+      }
+     ]
+    },
+    "responseMode": "onReceived",
+    "options": {
+     "path": "novel-video",
+     "buttonLabel": "Make my video",
+     "appendAttribution": false,
+     "respondWithOptions": {
+      "values": {
+       "respondWith": "text",
+       "formSubmittedText": "Got it! Your video is being made. Drawing the scenes takes a while (about half a minute to a minute per scene). It will be saved in your n8n folder under novel-videos/."
+      }
+     }
+    }
+   },
+   "id": "dcf14ae2-d8e9-407a-abb2-05ba7b230ff7",
+   "name": "Novel Form",
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.3,
+   "position": [
+    260,
+    380
+   ],
+   "webhookId": "8b1cd682-d794-43b1-a600-e2dc83effb5c"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Reads the form submission and sets up the job. Every later node reads its settings from here.\nconst form = $input.first().json;\nconst pick = (value, fallback) =>\n  value === undefined || value === null || String(value).trim() === '' ? fallback : String(value).trim();\nconst slugify = (s) =>\n  String(s || '')\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-+|-+$/g, '')\n    .slice(0, 60);\n\nconst url = pick(form['Chapter link'], '');\nconst pastedText = pick(form['Or paste the chapter text'], '');\nif (!url && !pastedText) throw new Error('Give a chapter link, or paste the chapter text into the form.');\nconst seriesTitle = pick(form['Novel title'], '');\n// The novel's characters are stored under its title (or the name in its link). Pasted text with\n// neither would share one folder with every other such novel and mix up their characters.\nif (pastedText && !url && !seriesTitle) {\n  throw new Error('When you paste the chapter text, also give the novel title (or the chapter link), so its characters keep their looks.');\n}\n\n// Art styles: the words every picture prompt starts with. The key also names the folder of\n// character portraits, so each style keeps its own set of faces.\nconst STYLES = {\n  manhwa: 'Korean manhwa webtoon illustration, clean confident line art, cel shading, rich saturated colours, dramatic lighting, detailed background',\n  anime: 'high quality anime key visual, clean line art, soft cel shading, luminous colours, detailed painted background',\n  painting: 'epic fantasy digital painting, painterly brushwork, cinematic lighting, rich colour, detailed environment, book cover quality',\n  cinematic: 'cinematic film still, photorealistic, 35mm photograph, natural skin texture, dramatic film lighting, shallow depth of field',\n  ink: 'dark fantasy ink illustration, heavy black ink lines and cross-hatching, muted desaturated colours with a single accent colour, gritty atmosphere',\n};\nconst styleChoice = pick(form['Art style'], 'Manhwa');\nconst styleKey =\n  Object.keys(STYLES).find((k) => styleChoice.toLowerCase().startsWith(k)) ||\n  (styleChoice.startsWith('Fantasy') ? 'painting' : styleChoice.startsWith('Dark') ? 'ink' : styleChoice.startsWith('Cinematic') ? 'cinematic' : 'manhwa');\n\n// Name of the job folder: the novel's name (the title, or the part of the link before \"chapter\")\n// and the chapter's, e.g. royalroad.com/fiction/21220/mother-of-learning/chapter/301778/1-good-morning-brother\n// -> \"mother-of-learning-1-good-morning-brother\".\nconst fromUrl = (() => {\n  try {\n    // (no URL class in the Code node's sandbox: take the path by hand)\n    const pathname = url.replace(/^[a-z]+:\\/\\/[^/]+/i, '').replace(/[?#].*$/, '');\n    const parts = pathname.split('/').filter(Boolean).map((p) => decodeURIComponent(p));\n    const cut = parts.findIndex((p) => /chapter|chap[-_.]?\\d|^ch[-_.]?\\d|^c\\d+$|^episode|^ep[-_.]?\\d/i.test(p));\n    const generic = /^(novel|novels|book|books|fiction|series|read|story|stories|works|novel-book)$/i;\n    const novel = (cut >= 0 ? parts.slice(0, cut) : parts.slice(0, -1)).filter((p) => /[a-z]{2}/i.test(p) && !generic.test(p)).pop() || '';\n    const chapter = parts[parts.length - 1] || '';\n    return `${seriesTitle || novel.replace(/^\\d+[-_]/, '')} ${chapter === novel ? '' : chapter}`;\n  } catch {\n    return seriesTitle;\n  }\n})();\nconst slug = slugify(fromUrl || seriesTitle || 'novel') || 'novel';\nconst stamp =\n  typeof $now !== 'undefined'\n    ? $now.toFormat('yyyyMMdd-HHmmss') // workflow time zone\n    : new Date().toISOString().replace(/[-:]/g, '').replace(/\\..*$/, '').replace('T', '-');\nconst jobId = `${stamp}-${slug}`;\nconst vertical = pick(form['Video format'], '16:9').startsWith('9:16');\n\nconst job = {\n  jobId,\n  slug,\n  url,\n  pastedText,\n  seriesTitle,\n  chapterCount: parseInt(pick(form['Chapters to include'], '1'), 10) || 1,\n  style: pick(form['Narration style'], 'Detailed recap'),\n  notes: pick(form['Notes for the narrator'], ''),\n  styleKey,\n  stylePrompt: STYLES[styleKey],\n  // 'comfyui': FLUX.2 klein on the Mac, reference portraits keep faces the same.\n  // 'pollinations': free cloud images, no setup, one picture every 45 s.\n  imageEngine: pick(form['Image engine'], 'Local').startsWith('Pollinations') ? 'pollinations' : 'comfyui',\n  comfyUrl: 'http://host.docker.internal:8188',\n  // ComfyUI model files (comfyui/setup.sh downloads these). .gguf files load with the ComfyUI-GGUF\n  // nodes; to use full-size .safetensors files instead, put their names here.\n  comfy: {\n    unet: 'flux-2-klein-4b-Q8_0.gguf',\n    clip: 'Qwen3-4B-Q6_K.gguf',\n    vae: 'flux2-vae.safetensors',\n    steps: 4,\n  },\n  format: vertical ? 'vertical' : 'landscape',\n  width: vertical ? 1080 : 1920,\n  height: vertical ? 1920 : 1080,\n  language: pick(form['Narration language'], 'English').startsWith('Hindi') ? 'hindi' : 'english',\n  // Narrator: \"Gemini <Voice> (...)\" uses Gemini's TTS (free tier); \"Kokoro <id> (...)\" the local Kokoro server.\n  ...(() => {\n    const parts = pick(form['Narrator voice'], 'Gemini Charon').split(' ');\n    if (parts[0] === 'Gemini') return { engine: 'gemini', voice: parts[1] || 'Charon' };\n    return { engine: 'kokoro', voice: parts[0] === 'Kokoro' ? parts[1] : parts[0] };\n  })(),\n  speed: parseFloat(pick(form['Voice speed'], '1.0')) || 1.0,\n  uploadToYouTube: pick(form['Upload to YouTube'], 'No').startsWith('Yes'),\n  burnSubtitles: !pick(form['Subtitles'], 'Burned').startsWith('Separate'),\n  music: (() => {\n    const choice = pick(form['Background music'], 'Soft ambient');\n    if (choice.startsWith('Random')) return 'folder';\n    if (choice.startsWith('None')) return 'none';\n    return 'builtin';\n  })(),\n  // Read/Write Files nodes may only touch ~/.n8n-files, so temp files live there. Finished videos\n  // and the series bibles (characters and their portraits) live in the n8n folder mounted from the Mac.\n  jobDir: `/home/node/.n8n-files/novel-jobs/${jobId}`,\n  outputDir: `/home/node/.n8n/novel-videos/${jobId}`,\n  seriesRoot: '/home/node/.n8n/novel-series',\n  ffmpeg: '/home/node/.n8n/bin/ffmpeg',\n  ffprobe: '/home/node/.n8n/bin/ffprobe',\n  fetchScript: '/home/node/.n8n/bin/novel-fetch.js',\n  imagesScript: '/home/node/.n8n/bin/novel-images.js',\n  renderScript: '/home/node/.n8n/bin/manga-render.js',\n};\n\n// Kokoro voices speak one language: a Hindi script needs hm_/hf_, an English one the others.\nif (job.engine === 'kokoro') {\n  const hindiVoice = /^h[fm]_/.test(job.voice);\n  if (job.language === 'hindi' && !hindiVoice) job.voice = 'hm_omega';\n  if (job.language !== 'hindi' && hindiVoice) job.voice = 'am_michael';\n}\n// Kokoro voice used if a Gemini TTS request fails.\njob.fallbackVoice = job.engine === 'kokoro' ? job.voice : job.language === 'hindi' ? 'hm_omega' : 'am_michael';\n// Delivery for Gemini TTS (it has no speed setting, so the pace is part of the style).\nconst pace = job.speed >= 1.15 ? ', at a fast pace' : job.speed >= 1.05 ? ', at a brisk pace' : job.speed < 0.95 ? ', at a calm, unhurried pace' : '';\njob.ttsStyle = `immersive ${job.language === 'hindi' ? 'Hindi ' : ''}audiobook storyteller for a YouTube novel channel, warm and clear, building suspense and giving dramatic emphasis to key moments${pace}`;\n\n// job.json for novel-fetch.js (the pasted text can be long, so it travels in a file).\njob.jobFile = JSON.stringify({\n  jobDir: job.jobDir,\n  url: job.url,\n  chapterCount: job.chapterCount,\n  pastedText: job.pastedText,\n  seriesTitle: job.seriesTitle,\n  seriesRoot: job.seriesRoot,\n  engine: job.imageEngine,\n  comfyUrl: job.comfyUrl,\n});\n\nreturn [{ json: job }];\n"
+   },
+   "id": "f7e4ed74-9f0a-492b-ae0f-9fae7a38b400",
+   "name": "Prepare Job",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    500,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=find /home/node/.n8n-files/novel-jobs -mindepth 1 -maxdepth 1 -type d -mmin +720 -exec rm -rf {} \\; 2>/dev/null; mkdir -p {{ $('Prepare Job').first().json.jobDir }}/pages {{ $('Prepare Job').first().json.jobDir }}/audio && echo ok"
+   },
+   "id": "5e083f45-40c4-4788-a6a2-d1629e4ff15f",
+   "name": "Create Job Folders",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    740,
+    380
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "// The folder step above outputs the command's result; bring back the job item.\nreturn $('Prepare Job').all();\n"
+   },
+   "id": "8c2210f0-9a90-42bd-abe7-4ba5ad6af3fd",
+   "name": "Restore Job",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    980,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toText",
+    "sourceProperty": "jobFile",
+    "binaryPropertyName": "data",
+    "options": {
+     "fileName": "job.json"
+    }
+   },
+   "id": "b3e4c0a6-d451-412a-a442-64ddd5fd636c",
+   "name": "Job to File",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    1220,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "={{ $('Prepare Job').first().json.jobDir }}/job.json",
+    "dataPropertyName": "data",
+    "options": {}
+   },
+   "id": "de5600d6-4724-4a25-a23a-7d784c6c037c",
+   "name": "Save Job File",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    1460,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=node {{ $('Prepare Job').first().json.fetchScript }} {{ $('Prepare Job').first().json.jobDir }}/job.json"
+   },
+   "id": "885b95be-f485-4c7d-aaef-95df407c7247",
+   "name": "Fetch Chapters",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1700,
+    380
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "fileSelector": "={{ $('Prepare Job').first().json.jobDir }}/story.json",
+    "options": {
+     "dataPropertyName": "data"
+    }
+   },
+   "id": "868ccbbb-7e33-45ae-ab9c-70d743cfded6",
+   "name": "Read Story",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    1940,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "text",
+    "binaryPropertyName": "data",
+    "destinationKey": "data",
+    "options": {}
+   },
+   "id": "6de8192f-619d-48df-ac50-c52e16992770",
+   "name": "Story to Text",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    2180,
+    380
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Builds one Gemini request with the chapter text and the series bible (the characters and places\n// from earlier chapters), plus the writing brief. Gemini answers with JSON that matches SCRIPT_SCHEMA.\n\n// Gemini API free-tier models, tried in this order. When one fails (busy, quota used up,\n// not available), \"Choose Model\" moves on to the next. Edit the list to change the order.\nconst MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];\n\nconst job = $('Prepare Job').first().json;\nconst story = JSON.parse($input.first().json.data);\nconst hindi = job.language === 'hindi';\nconst bible = story.bible;\n\nif (!story.chapters?.length) throw new Error('No chapter text came out of \"Fetch Chapters\".');\n\nconst SYSTEM_PROMPT = `You adapt web-novel and light-novel chapters into narrated, illustrated story videos for ${hindi ? 'a Hindi-language' : 'an English-language'} YouTube channel. The video is a sequence of still illustrations, one per scene, each shown full screen while a text-to-speech voice reads your narration, which also appears as subtitles. An image model draws every illustration from your descriptions alone, so your descriptions decide what viewers see.\n\nYou return the series bible (cast and places), the scenes with their narration, the YouTube texts and the thumbnail plan.\n\nThe series bible\n- When you get a bible from earlier chapters, copy every existing character and place unchanged: same id, name and look, even if they don't appear in these chapters. Only add new ones.\n- Add every character who is visible in a scene of these chapters. Give each a short id in lowercase kebab-case (\"zorian\", \"kirielle\", \"old-librarian\") that never changes.\n- \"look\" is the one fixed visual description the image model gets for this character in every picture, so it must be concrete and complete on its own: apparent age, gender, build and height, skin tone, face shape and notable features, eye colour, hair colour, length and style, the everyday outfit with its colours, and any signature item (weapon, glasses, scar, jewellery). 35 to 60 words. No names of other characters, no personality, no story. Use what the text says; where it says nothing, choose sensible details that fit the setting, the character's age and status, and keep them distinct from the other characters.\n- Places that come back get the same treatment: id, name, and a 20 to 40 word look (architecture, materials, light, colours, atmosphere).\n- \"story_so_far\" sums up the whole story up to the end of these chapters (the earlier summary plus what happens now), in at most 250 words, so the next chapter's video can continue from it.\n\nScenes\n- Split the chapters into scenes in story order. A scene is one illustration: one moment that can be drawn. Stay within the scene count the brief gives.\n- \"characters\": ids of the characters visible in the picture, the most important first, at most 3. Leave out characters who are only mentioned or heard. Use [] when nobody is in the picture (a landscape, a building, an object).\n- \"location\": the id of a place from the bible, or \"\" for a one-off place (then describe it in \"image\").\n- \"shot\": wide, medium or close-up. Mix them: close-ups for emotional beats, wide shots to set up a place.\n- \"image\": what the picture shows, for the image model, in 25 to 60 words: who is where, doing what, pose, expression and gaze, camera angle, lighting, time of day, weather, mood and important objects. Refer to characters by name and do not repeat their looks (the bible's look is added automatically), except for changes such as armour, wounds, a disguise or a ball gown. Describe one frozen moment, not a sequence. Nothing written may appear: no signs, letters, readable books, interface windows with text or speech bubbles; show a game-style status window as a glowing translucent blue panel without text.\n- \"narration\": what the narrator says while this picture is on screen. The brief gives the length.\n\nWriting the narration\n- Retell the story in your own words, in present tense and third person, as a gripping storyteller. Never copy sentences from the chapter. Quote a line of dialogue only when it carries the moment, and keep quotes short.\n${hindi ? `- Write the narration in Hindi, in Devanagari script, in the simple conversational Hindi of Indian story channels. Common English words (power, system, level, magic) are welcome, but write them in Devanagari too, and write names in Devanagari. Never use Latin letters in the narration: a Hindi voice reads it. Write \"image\" and the bible in English.\n` : ''}- A text-to-speech voice reads it, so write plain spoken sentences: no markdown, emojis, brackets, stage directions or scene numbers. Write numbers the way they are said. Spell names exactly as the chapter does.\n- The scenes are read one after another as one continuous voice-over. Keep the story flowing from scene to scene and never describe the pictures (\"we see\", \"in this scene\", \"this image\").\n- Open with a one- or two-sentence hook. End with a short cliffhanger or wrap-up line. When there is a story so far, the opening may remind viewers in one sentence where the story left off.\n- Leave out author's notes, translator notes, ads and calls to support the author or site.\n\n${hindi ? 'Also write a YouTube title in English, under 90 characters, ending with \"| Explained in Hindi\"; a YouTube description in Hindi (Devanagari) of 2 to 4 sentences that does not spoil the ending; and 5 to 10 tags in English and Hindi.' : 'Also write a YouTube title under 90 characters, a YouTube description of 2 to 4 sentences that does not spoil the ending, and 5 to 10 tags.'}\n\nFinally, plan the YouTube thumbnail: three dramatic close-up portraits side by side, each with one big word under it (like BETRAYED, AWAKENS, GENIUS). Pick the characters who carry the chapter's hook (the same character twice is fine). For each give the character id, the word (one English word, at most 10 letters, uppercase, even for Hindi videos) and \"prompt\": expression, pose and a dramatic background or effect, 10 to 25 words.`;\n\n// Pacing. Scenes per source word and narration words per scene, by style. Each picture stays on\n// screen for its narration, so 20 to 35 words is about 8 to 14 seconds.\nconst PACING = {\n  'Quick recap': { per: 450, words: '15 to 25', guide: 'Keep it brisk and tell only the main plot beats.' },\n  'Detailed recap': { per: 260, words: '20 to 35', guide: 'Cover the plot, the important dialogue and how the characters feel.' },\n  'Full story narration': {\n    per: 180,\n    words: '25 to 45',\n    guide: 'Retell the whole chapter as an immersive story, scene by scene, keeping its important dialogue, tension and emotions, but in your own words.',\n  },\n};\nconst styleKey = Object.keys(PACING).find((k) => job.style.startsWith(k.split(' ')[0])) || 'Detailed recap';\nconst pace = PACING[styleKey];\nconst target = Math.min(120, Math.max(8, Math.round(story.words / pace.per)));\nconst range = `${Math.max(6, Math.round(target * 0.8))} to ${Math.round(target * 1.2)}`;\n\nconst bibleText = bible\n  ? JSON.stringify({ characters: bible.characters || [], locations: bible.locations || [], story_so_far: bible.storySoFar || '' }, null, 1)\n  : 'None: these are the first chapters made into a video for this novel.';\n\nconst chapterText = story.chapters\n  .map((c, i) => `=== Chapter part ${i + 1}${c.title ? `: ${c.title}` : ''} ===\\n${c.text}`)\n  .join('\\n\\n');\n\nconst S = (description, extra = {}) => ({ type: 'string', description, ...extra });\nconst ENTITY = (lookWords) => ({\n  type: 'object',\n  properties: { id: S('lowercase kebab-case id that never changes'), name: S('Name as the story spells it'), look: S(`Fixed visual description, ${lookWords} words`) },\n  required: ['id', 'name', 'look'],\n});\nconst SCRIPT_SCHEMA = {\n  type: 'object',\n  properties: {\n    series_title: S(\"The novel's title\"),\n    characters: { type: 'array', description: 'Every character, old ones unchanged first', items: ENTITY('35 to 60') },\n    locations: { type: 'array', description: 'Places that come back, old ones unchanged first', items: ENTITY('20 to 40') },\n    story_so_far: S('Summary of the whole story up to the end of these chapters, at most 250 words'),\n    scenes: {\n      type: 'array',\n      description: 'The video, one illustration per scene, in story order',\n      items: {\n        type: 'object',\n        properties: {\n          characters: { type: 'array', description: 'Ids of visible characters, most important first, at most 3', items: { type: 'string' } },\n          location: S('Place id from the bible, or empty'),\n          shot: S('Camera distance', { enum: ['wide', 'medium', 'close-up'] }),\n          image: S('What the picture shows, 25 to 60 words, for the image model'),\n          narration: S('What the narrator says while this picture is on screen'),\n        },\n        required: ['characters', 'location', 'shot', 'image', 'narration'],\n      },\n    },\n    video_title: S('YouTube title, under 90 characters'),\n    youtube_description: S('2 to 4 sentences, no spoilers for the ending'),\n    tags: { type: 'array', items: { type: 'string' } },\n    thumbnail: {\n      type: 'array',\n      description: 'Three thumbnail portraits, left to right',\n      items: {\n        type: 'object',\n        properties: {\n          character: S('Character id'),\n          word: S('One big uppercase word, at most 10 letters'),\n          prompt: S('Expression, pose and dramatic background, 10 to 25 words'),\n        },\n        required: ['character', 'word', 'prompt'],\n      },\n    },\n  },\n  required: ['series_title', 'characters', 'locations', 'story_so_far', 'scenes', 'video_title', 'youtube_description', 'tags', 'thumbnail'],\n};\n\nconst brief = [\n  'Adapt these chapters into a story video.',\n  '',\n  `Novel: ${story.seriesTitle}`,\n  `Chapters: ${story.chapters.map((c) => c.title || '(untitled)').join(' / ')} (${story.words} words in all)`,\n  `Style: ${styleKey}. ${pace.guide}`,\n  `Scenes: ${range} scenes in all. Narration per scene: usually ${pace.words} words${hindi ? ' (Hindi words)' : ''}.`,\n  `Narration language: ${hindi ? 'Hindi, in Devanagari script' : 'English'}`,\n  `Look of the pictures (the image model adds this; don't repeat it): ${job.stylePrompt}`,\n  `Notes from the channel owner: ${job.notes || 'none'}`,\n  '',\n  'SERIES BIBLE FROM EARLIER CHAPTERS:',\n  bibleText,\n  '',\n  'CHAPTER TEXT:',\n  chapterText,\n].join('\\n');\n\nconst body = {\n  systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },\n  contents: [{ role: 'user', parts: [{ text: brief }] }],\n  generationConfig: {\n    responseMimeType: 'application/json',\n    responseJsonSchema: SCRIPT_SCHEMA,\n    maxOutputTokens: 65536,\n  },\n};\nconst requestBody = JSON.stringify(body);\n\nreturn [\n  {\n    json: {\n      models: MODELS,\n      sceneTarget: target,\n      requestKB: Math.round(requestBody.length / 1024),\n      story: { seriesTitle: story.seriesTitle, seriesSlug: story.seriesSlug, seriesDir: story.seriesDir, words: story.words, chapters: story.chapters.map(({ text, ...c }) => c), bible },\n      requestBody,\n    },\n  },\n];\n"
+   },
+   "id": "857f2ea7-bb38-406a-a6c7-d3a49710eb55",
+   "name": "Build Gemini Request",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    260,
+    760
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Chooses the Gemini model for the next attempt.\n// - Coming from \"Build Gemini Request\": the first model in the list.\n// - Coming back from the error output of \"Gemini: Write Script\": the next model in the list.\n// - When every model has failed: waits a minute and goes through the list once more, but only\n//   if some failures could pass with time (busy, rate limit, timeout). Otherwise it stops.\nconst { models } = $('Build Gemini Request').first().json;\nconst ROUNDS = 2;\nconst prev = $input.first().json;\n\nif (!prev.error) {\n  return [{ json: { model: models[0], attempt: 1, round: 1, waitFirst: false, failures: [] } }];\n}\n\n// The failed call: HTTP status and Google's own error message, when there is one.\nconst err = prev.error;\nconst causeText = String(err.cause?.message || '');\nconst status = Number((causeText.match(/^(\\d{3})\\b/) || [])[1]) || Number(err.httpCode) || null;\nlet googleMessage = '';\ntry {\n  googleMessage = JSON.parse(JSON.parse(causeText.replace(/^\\d{3} - /, ''))).error.message;\n} catch {\n  googleMessage = '';\n}\nconst reason = String(googleMessage || err.description || err.message || 'unknown error')\n  .replace(/\\s+/g, ' ')\n  .slice(0, 200);\nconst failures = [...(prev.failures || []), { model: prev.model, round: prev.round, status, reason }];\nconst report = failures\n  .map((f) => `- ${f.model} (try ${f.round}): ${f.status ? `HTTP ${f.status}, ` : ''}${f.reason}`)\n  .join('\\n');\n\n// Problems that another model can't fix.\nconst allText = `${reason} ${causeText} ${err.message || ''}`;\nif (status === 401 || (status === 400 && /api key|location|billing|payload|too large/i.test(allText))) {\n  throw new Error(`Gemini rejected the request:\\n${report}`);\n}\n\nconst index = models.indexOf(prev.model);\nif (index >= 0 && index < models.length - 1) {\n  return [{ json: { model: models[index + 1], attempt: prev.attempt + 1, round: prev.round, waitFirst: false, failures } }];\n}\n\n// Every model failed in this round.\nconst transient = failures.some(\n  (f) => f.round === prev.round && (f.status === null || f.status === 429 || f.status >= 500),\n);\nif (prev.round < ROUNDS && transient) {\n  return [{ json: { model: models[0], attempt: prev.attempt + 1, round: prev.round + 1, waitFirst: true, failures } }];\n}\nthrow new Error(\n  `Every Gemini model failed${transient ? \" (Google's free tier is probably busy; try again later)\" : ''}:\\n${report}`,\n);\n"
+   },
+   "id": "d02a72e4-ee77-4de2-a903-0f0982104aba",
+   "name": "Choose Model",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    500,
+    760
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "584cb332-70c4-4f64-a38f-5f1d1a375d87",
+       "leftValue": "={{ $json.waitFirst }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "7f999794-41ce-4eff-a4b9-0728d9a45dad",
+   "name": "Wait Before Next Round?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    740,
+    760
+   ]
+  },
+  {
+   "parameters": {
+    "amount": 60,
+    "unit": "seconds"
+   },
+   "id": "5d21dc9d-af99-4eba-aa32-d8fc03755865",
+   "name": "Wait 1 Minute",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    860,
+    1010
+   ],
+   "webhookId": "7751b7b6-c883-4f6f-a191-034429d198bd"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googlePalmApi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ $('Build Gemini Request').first().json.requestBody }}",
+    "options": {
+     "timeout": 900000
+    }
+   },
+   "id": "06ada050-2e71-4b93-a194-286e45fbe8b6",
+   "name": "Gemini: Write Script",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    980,
+    760
+   ],
+   "onError": "continueErrorOutput",
+   "credentials": {
+    "googlePalmApi": {
+     "id": "0HVRGD8g3lLIOSF2",
+     "name": "Google Gemini(PaLM) Api account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "// Checks Gemini's answer, merges its cast into the series bible, and turns the scenes into\n// narration segments (one item per segment, for the voice). The first item also carries `meta`:\n// the bible, the scenes for the image step, and the YouTube texts.\nconst job = $('Prepare Job').first().json;\nconst req = $('Build Gemini Request').first().json;\nconst story = req.story;\nconst res = $input.first().json;\n\nconst blocked = res.promptFeedback?.blockReason;\nif (blocked) {\n  throw new Error(`Gemini refused to read these chapters (block reason: ${blocked}). Try another chapter, or paste a shorter part of it.`);\n}\nconst candidate = (res.candidates || [])[0];\nif (!candidate) throw new Error('Gemini sent back no answer. Run the workflow again in a minute.');\nconst reason = candidate.finishReason || 'STOP';\nif (reason === 'MAX_TOKENS') throw new Error('Gemini ran out of output tokens before finishing. Include fewer chapters per video.');\nif (reason === 'RECITATION') {\n  throw new Error('Gemini stopped because its answer quoted the novel too closely. Try again, or pick the \"Quick recap\" style.');\n}\nif (reason !== 'STOP') {\n  throw new Error(`Gemini stopped before finishing (finish reason: ${reason}). If it says SAFETY or PROHIBITED_CONTENT, Google's filters flagged the chapter.`);\n}\nconst text = (candidate.content?.parts || [])\n  .filter((part) => !part.thought && typeof part.text === 'string')\n  .map((part) => part.text)\n  .join('')\n  .trim()\n  .replace(/^```(?:json)?\\s*/i, '')\n  .replace(/\\s*```$/, '');\nif (!text) throw new Error('Gemini returned an empty script. Run the workflow again.');\nlet script;\ntry {\n  script = JSON.parse(text);\n} catch (error) {\n  throw new Error(`Could not read Gemini's script as JSON: ${error.message}`);\n}\n\nconst oneLine = (s) => String(s ?? '').replace(/\\s+/g, ' ').trim();\nconst toId = (s) =>\n  String(s || '')\n    .toLowerCase()\n    .normalize('NFKD')\n    .replace(/[̀-ͯ]/g, '')\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-+|-+$/g, '')\n    .slice(0, 40);\n\n// ---------- Series bible: old entries stay exactly as they were, so faces never drift ----------\n// Gemini sometimes renames an old id (\"zorian\" -> \"zorian-kazinski\"); a same-named entry is\n// mapped back to the old id instead of becoming a second person.\nfunction merge(old, fresh) {\n  const list = (old || []).map((e) => ({ id: e.id, name: e.name, look: e.look }));\n  const byId = new Map(list.map((e) => [e.id, e]));\n  const byName = new Map(list.map((e) => [oneLine(e.name).toLowerCase(), e]));\n  const idMap = new Map(list.map((e) => [e.id, e.id]));\n  for (const e of fresh || []) {\n    const id = toId(e.id || e.name);\n    const name = oneLine(e.name || e.id);\n    if (!id) continue;\n    const known = byId.get(id) || byName.get(name.toLowerCase());\n    if (known) {\n      idMap.set(id, known.id);\n      continue;\n    }\n    const entry = { id, name, look: oneLine(e.look) };\n    if (!entry.look) continue;\n    list.push(entry);\n    byId.set(id, entry);\n    byName.set(name.toLowerCase(), entry);\n    idMap.set(id, id);\n  }\n  return { list, idMap };\n}\nconst cast = merge(story.bible?.characters, script.characters);\nconst places = merge(story.bible?.locations, script.locations);\n\n// ---------- Scenes: numbered 1..n, ids checked against the bible ----------\nconst scenes = (script.scenes || [])\n  .map((s) => ({\n    characters: [...new Set((s.characters || []).map((c) => cast.idMap.get(toId(c))).filter(Boolean))].slice(0, 3),\n    location: places.idMap.get(toId(s.location)) || '',\n    shot: ['wide', 'medium', 'close-up'].includes(s.shot) ? s.shot : 'medium',\n    image: oneLine(s.image),\n    narration: oneLine(s.narration),\n  }))\n  .filter((s) => s.image)\n  .map((s, i) => ({ n: i + 1, ...s }));\nif (!scenes.length) throw new Error('The script has no scenes.');\nif (scenes.length > 150) throw new Error(`The script has ${scenes.length} scenes; the limit is 150. Include fewer chapters per video.`);\n\n// ---------- Voice segments: consecutive scenes until a sentence ends after 30+ words ----------\n// (at most 3 scenes or 70 words). Each scene keeps its word count as the weight that sets how long\n// its picture stays on screen while the segment's narration plays.\nconst words = (t) => (t ? t.split(' ').length : 0);\nconst segments = [];\nlet cur = null;\nfor (const s of scenes) {\n  if (!cur) cur = { panels: [], weights: [], texts: [] };\n  cur.panels.push(s.n);\n  cur.weights.push(Math.max(3, words(s.narration)));\n  if (s.narration) cur.texts.push(s.narration);\n  const n = words(cur.texts.join(' '));\n  const sentenceEnd = /[.!?।][\"'”’)]?$/.test(s.narration);\n  if ((sentenceEnd && n >= 30) || n >= 70 || cur.panels.length >= 3) {\n    segments.push(cur);\n    cur = null;\n  }\n}\nif (cur) segments.push(cur);\n// A segment with no words at all joins the one before it.\nfor (let k = segments.length - 1; k > 0; k--) {\n  if (!segments[k].texts.length) {\n    segments[k - 1].panels.push(...segments[k].panels);\n    segments[k - 1].weights.push(...segments[k].weights);\n    segments.splice(k, 1);\n  }\n}\nconst usable = segments.filter((s) => s.texts.length);\nif (!usable.length) throw new Error('The script has no narration.');\n\n// ---------- Thumbnail: three portraits of characters with a picture ----------\nconst seen = new Map();\nfor (const s of scenes) for (const c of s.characters) seen.set(c, (seen.get(c) || 0) + 1);\nconst thumbs = (script.thumbnail || [])\n  .map((t) => ({\n    character: cast.idMap.get(toId(t.character)),\n    word: String(t.word || '').toUpperCase().replace(/[^A-Z0-9!?' -]/g, '').trim().slice(0, 12),\n    prompt: oneLine(t.prompt),\n  }))\n  .filter((t) => t.character)\n  .slice(0, 3);\nconst leads = [...seen.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);\nwhile (thumbs.length < 3 && leads.length) thumbs.push({ character: leads[thumbs.length % leads.length], word: '', prompt: 'intense expression, dramatic light' });\n\nconst seriesTitle = oneLine(story.bible?.seriesTitle || job.seriesTitle || script.series_title || story.seriesTitle);\nconst bible = {\n  seriesTitle,\n  seriesSlug: story.seriesSlug,\n  characters: cast.list,\n  locations: places.list,\n  storySoFar: oneLine(script.story_so_far) || story.bible?.storySoFar || '',\n  chapters: [...(story.bible?.chapters || []), ...story.chapters.map((c) => ({ title: c.title, url: c.url, video: job.jobId }))],\n};\n\nconst meta = {\n  seriesTitle,\n  seriesSlug: story.seriesSlug,\n  seriesDir: story.seriesDir,\n  chapters: story.chapters,\n  videoTitle: oneLine(script.video_title || `${seriesTitle} ${story.chapters[0]?.title || ''}`).slice(0, 100),\n  youtubeDescription: String(script.youtube_description || '').trim(),\n  tags: (script.tags || []).map(oneLine).filter(Boolean).slice(0, 15),\n  thumbnails: thumbs,\n  scenes,\n  bible,\n  newCharacters: cast.list.length - (story.bible?.characters?.length || 0),\n  servedBy: res.modelVersion,\n  usage: res.usageMetadata,\n};\n\nreturn usable.map((s, i) => ({\n  json: {\n    index: i + 1,\n    panels: s.panels,\n    weights: s.weights,\n    narration: s.texts.join(' '),\n    first: s.panels[0],\n    last: s.panels[s.panels.length - 1],\n    audioFile: `${job.jobDir}/audio/seg_${String(i + 1).padStart(3, '0')}.${job.engine === 'gemini' ? 'wav' : 'mp3'}`,\n    ...(i === 0 ? { meta } : {}),\n  },\n}));\n"
+   },
+   "id": "89c14a5e-a774-47a2-a10f-3688ab4c6f40",
+   "name": "Parse Script",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1220,
+    760
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "874748e5-4f46-4297-a37c-d4e26d9396b4",
+       "leftValue": "={{ $('Prepare Job').first().json.engine }}",
+       "rightValue": "gemini",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "bd408b5b-938d-4a7e-a9aa-ccfca13b5ae1",
+   "name": "Gemini Voice?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1460,
+    760
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "googlePalmApi",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Api-Revision",
+       "value": "2026-05-20"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: 'gemini-3.8-flash-tts', input: [{ type: 'user_input', content: [{ type: 'text', text: $json.narration, annotations: [{ type: 'speech_metadata', style: $('Prepare Job').first().json.ttsStyle }] }] }], response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice: $('Prepare Job').first().json.voice }] } }) }}",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 3000
+      }
+     },
+     "timeout": 300000
+    }
+   },
+   "id": "d66fa33e-bee9-426e-a0ee-e497bc3809f6",
+   "name": "Gemini: Narrate Segment",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1700,
+    700
+   ],
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "credentials": {
+    "googlePalmApi": {
+     "id": "0HVRGD8g3lLIOSF2",
+     "name": "Google Gemini(PaLM) Api account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForEachItem",
+    "jsCode": "// Gemini TTS answers with the narration as a base64 WAV (24 kHz mono) inside its JSON.\n// Turn it into a file for \"Save Audio\".\nconst r = $json;\nlet data = '';\nfor (const step of r.steps || []) {\n  for (const part of step.content || []) {\n    if (part.type === 'audio' && part.data) data = part.data;\n  }\n}\nif (!data) {\n  throw new Error(`Gemini TTS returned no audio${r.error ? `: ${JSON.stringify(r.error).slice(0, 300)}` : ''}.`);\n}\nreturn {\n  json: { model: r.model, audioBytes: Math.round((data.length * 3) / 4) },\n  binary: { data: { data, mimeType: 'audio/wav', fileName: 'narration.wav', fileExtension: 'wav' } },\n};\n"
+   },
+   "id": "3c1cb62c-ffcd-4fc2-aecb-1130cf774752",
+   "name": "Gemini Audio to File",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1940,
+    700
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://kokoro:8880/v1/audio/speech",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: 'kokoro', input: $('Parse Script').item.json.narration, voice: $('Prepare Job').first().json.fallbackVoice, speed: $('Prepare Job').first().json.speed, response_format: 'mp3', lang_code: $('Prepare Job').first().json.language === 'hindi' ? 'h' : undefined }) }}",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 0
+      }
+     },
+     "response": {
+      "response": {
+       "responseFormat": "file",
+       "outputPropertyName": "data"
+      }
+     },
+     "timeout": 1800000
+    }
+   },
+   "id": "296cc507-ffec-41f4-ae34-cb347d23e8f8",
+   "name": "Kokoro: Narrate Segment",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1940,
+    870
+   ],
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 3000
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "={{ $('Parse Script').item.json.audioFile }}",
+    "dataPropertyName": "data",
+    "options": {}
+   },
+   "id": "c4d02e02-62c8-40b6-a2f8-253d537e9a43",
+   "name": "Save Audio",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    2180,
+    760
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Writes images.json for novel-images.js (~/.n8n/bin), which draws the character portraits,\n// one picture per scene and the thumbnail portraits.\nconst job = $('Prepare Job').first().json;\nconst meta = $('Parse Script').first().json.meta;\n\nconst plan = {\n  jobDir: job.jobDir,\n  seriesDir: meta.seriesDir,\n  ffmpeg: job.ffmpeg,\n  engine: job.imageEngine,\n  comfyUrl: job.comfyUrl,\n  comfy: job.comfy,\n  styleKey: job.styleKey,\n  stylePrompt: job.stylePrompt,\n  landscape: job.format !== 'vertical',\n  seed: meta.seriesSlug, // same seed for the whole series: steadier style between chapters\n  characters: meta.bible.characters,\n  locations: meta.bible.locations,\n  scenes: meta.scenes.map(({ n, characters, location, shot, image }) => ({ n, characters, location, shot, image })),\n  thumbnails: meta.thumbnails.map((t, i) => ({ n: 901 + i, character: t.character, prompt: t.prompt })),\n  bible: meta.bible,\n};\n\nreturn [{ json: { plan: JSON.stringify(plan, null, 1) } }];\n"
+   },
+   "id": "a8eb0a3b-f3fe-4cb6-ae4e-41f019e39189",
+   "name": "Build Image Plan",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    260,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toText",
+    "sourceProperty": "plan",
+    "binaryPropertyName": "data",
+    "options": {
+     "fileName": "images.json"
+    }
+   },
+   "id": "0ae7a2b9-c705-49f9-afa0-b8b8bd16114a",
+   "name": "Image Plan to File",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    500,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "={{ $('Prepare Job').first().json.jobDir }}/images.json",
+    "dataPropertyName": "data",
+    "options": {}
+   },
+   "id": "d22a4abe-a486-4296-a7c9-cdb65c2f7323",
+   "name": "Save Image Plan",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    740,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=node {{ $('Prepare Job').first().json.imagesScript }} {{ $('Prepare Job').first().json.jobDir }}/images.json"
+   },
+   "id": "d86398f8-82e7-4a5c-a66c-6a778e9c7c2a",
+   "name": "Draw Scenes",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    980,
+    1320
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "// Writes plan.json for manga-render.js (~/.n8n/bin), which renders the video: each scene's\n// picture fills the screen while its narration plays, with the camera drifting slowly across it.\nconst job = $('Prepare Job').first().json;\nconst segs = $('Parse Script').all().map((item) => item.json);\nconst meta = segs[0].meta;\nconst oneLine = (s) => String(s ?? '').replace(/[\\r\\n]+/g, ' ').trim();\n\n// What \"Draw Scenes\" reported: which thumbnail portraits it drew.\nconst stdout = String($('Draw Scenes').first().json.stdout || '');\nconst line = stdout.split('\\n').find((l) => l.startsWith('RESULT '));\nconst drawn = line ? JSON.parse(line.slice('RESULT '.length)) : {};\n\n// Thumbnail: the drawn portraits (pages 901-903); if none was drawn, scenes a quarter, half and\n// three quarters of the way in.\nlet thumbPanels = (drawn.thumbnails || []).slice(0, 3);\nlet thumbWords = thumbPanels.map((n) => meta.thumbnails[n - 901]?.word || '');\nlet focus = thumbPanels.map(() => 'top');\nif (!thumbPanels.length) {\n  const shown = meta.scenes.map((s) => s.n);\n  thumbPanels = [0.25, 0.5, 0.75].map((f) => shown[Math.floor(shown.length * f)]);\n  thumbWords = meta.thumbnails.map((t) => t.word).concat(['', '', '']).slice(0, 3);\n  focus = ['', '', ''];\n}\nconst chapterNo = (/(\\d+)/.exec(meta.chapters[0]?.title || '') || [])[1];\n\nconst plan = {\n  jobDir: job.jobDir,\n  outputDir: job.outputDir,\n  name: job.slug,\n  ffmpeg: job.ffmpeg,\n  ffprobe: job.ffprobe,\n  width: job.width,\n  height: job.height,\n  motion: 'drift',\n  burnSubtitles: job.burnSubtitles,\n  language: job.language,\n  subtitleFont: job.language === 'hindi' ? 'Kohinoor Devanagari' : 'Arial',\n  music: job.music,\n  musicDir: '/home/node/.n8n/music',\n  builtInMusic: '/home/node/.n8n/bin/ambient-pad.m4a',\n  thumbnail: {\n    panels: thumbPanels,\n    words: thumbWords,\n    focus,\n    tag: job.language === 'hindi' ? 'HINDI' : chapterNo ? `CHAPTER ${chapterNo}` : 'STORY',\n  },\n  segments: segs.map((s) => ({ index: s.index, panels: s.panels, weights: s.weights, narration: oneLine(s.narration), audio: s.audioFile })),\n  scriptText: [\n    `${meta.seriesTitle}: ${meta.chapters.map((c) => c.title).join(' / ')}`,\n    '',\n    ...segs.map((s) => `[${s.first === s.last ? `scene ${s.first}` : `scenes ${s.first}-${s.last}`}] ${oneLine(s.narration)}`),\n    '',\n    'SCENES (picture prompts):',\n    ...meta.scenes.map((s) => `${s.n}. [${s.shot}; ${s.characters.join(', ') || 'nobody'}${s.location ? ` @ ${s.location}` : ''}] ${s.image}`),\n  ].join('\\n'),\n  youtubeText: [\n    `TITLE: ${oneLine(meta.videoTitle)}`,\n    '',\n    'DESCRIPTION:',\n    String(meta.youtubeDescription || ''),\n    '',\n    `Based on the novel \"${meta.seriesTitle}\". Original chapters:`,\n    ...meta.chapters.map((c) => `${c.title || 'Chapter'}: ${c.url || '(pasted text)'}`),\n    '',\n    `TAGS: ${(meta.tags || []).map(oneLine).join(', ')}`,\n    '',\n    'THUMBNAIL: thumbnail.jpg (in this folder)',\n  ].join('\\n'),\n};\n\nreturn [{ json: { plan: JSON.stringify(plan, null, 1) } }];\n"
+   },
+   "id": "055df569-aa83-40d6-aaa2-fc50091eb7a9",
+   "name": "Build Render Plan",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1220,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toText",
+    "sourceProperty": "plan",
+    "binaryPropertyName": "data",
+    "options": {
+     "fileName": "plan.json"
+    }
+   },
+   "id": "681454f1-7b51-4fb6-a8a3-2fdefa9bc0fa",
+   "name": "Plan to File",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    1460,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "={{ $('Prepare Job').first().json.jobDir }}/plan.json",
+    "dataPropertyName": "data",
+    "options": {}
+   },
+   "id": "b7f1819b-28a2-46c4-a051-c1968f1e4389",
+   "name": "Save Render Plan",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    1700,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=node {{ $('Prepare Job').first().json.renderScript }} {{ $('Prepare Job').first().json.jobDir }}/plan.json"
+   },
+   "id": "e861afb4-2edb-4950-ad9c-1aea599e2795",
+   "name": "Render Video (ffmpeg)",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1940,
+    1320
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "// Reads the RESULT line manga-render.js prints and reports where the files are.\nconst job = $('Prepare Job').first().json;\nconst meta = $('Parse Script').first().json.meta;\nconst stdout = String($input.first().json.stdout || '');\nconst line = stdout.split('\\n').find((l) => l.startsWith('RESULT '));\nif (!line) throw new Error(`Render finished without a RESULT line. Output was:\\n${stdout.slice(-2000)}`);\n\nconst result = JSON.parse(line.slice('RESULT '.length));\nconst minutes = Math.floor(result.seconds / 60);\nconst seconds = Math.round(result.seconds % 60);\n\nreturn [\n  {\n    json: {\n      ...result,\n      length: `${minutes}:${String(seconds).padStart(2, '0')}`,\n      sizeMB: Math.round((result.bytes / 1048576) * 10) / 10,\n      folderOnMac: `~/Mero/developer-assistant/n8n/novel-videos/${job.jobId}`,\n      seriesFolderOnMac: `~/Mero/developer-assistant/n8n/novel-series/${meta.seriesSlug}`,\n      characters: meta.bible.characters.length,\n      newCharacters: meta.newCharacters,\n      uploadToYouTube: job.uploadToYouTube,\n    },\n  },\n];\n"
+   },
+   "id": "233e1945-4788-4713-abdb-d8fa65e9f53a",
+   "name": "Render Result",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2180,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "45f6bca0-f4af-4207-a3f0-3dfcb18ef70e",
+       "leftValue": "={{ $json.uploadToYouTube }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "5172aec5-496e-40f1-af3f-28f5a1943b92",
+   "name": "Upload to YouTube?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2420,
+    1320
+   ]
+  },
+  {
+   "parameters": {
+    "fileSelector": "={{ $('Prepare Job').first().json.jobDir }}/final.mp4",
+    "options": {
+     "dataPropertyName": "data"
+    }
+   },
+   "id": "67672aa2-2690-4aa7-a2ab-5b01da75f897",
+   "name": "Read Final Video",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    2660,
+    1220
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "video",
+    "operation": "upload",
+    "title": "={{ $('Parse Script').first().json.meta.videoTitle }}",
+    "regionCode": "US",
+    "categoryId": "24",
+    "binaryProperty": "data",
+    "options": {
+     "description": "={{ $('Parse Script').first().json.meta.youtubeDescription }}\n\nBased on the novel \"{{ $('Parse Script').first().json.meta.seriesTitle }}\".",
+     "tags": "={{ $('Parse Script').first().json.meta.tags.join(',') }}",
+     "privacyStatus": "private",
+     "selfDeclaredMadeForKids": false,
+     "defaultLanguage": "en"
+    }
+   },
+   "id": "caa99876-658f-4a2a-abc4-4a35031520d8",
+   "name": "Upload to YouTube",
+   "type": "n8n-nodes-base.youTube",
+   "typeVersion": 1,
+   "position": [
+    2900,
+    1220
+   ],
+   "credentials": {
+    "youTubeOAuth2Api": {
+     "id": "PbRPsrIIPWAb2r10",
+     "name": "YouTube account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fileSelector": "={{ $('Prepare Job').first().json.jobDir }}/thumbnail.jpg",
+    "options": {
+     "dataPropertyName": "data"
+    }
+   },
+   "id": "fac1cfa4-00fc-425f-ad74-771ff0df8ef2",
+   "name": "Read Thumbnail",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    3140,
+    1220
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "=https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={{ $('Upload to YouTube').first().json.uploadId || $('Upload to YouTube').first().json.id }}&uploadType=media",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "youTubeOAuth2Api",
+    "sendBody": true,
+    "contentType": "binaryData",
+    "inputDataFieldName": "data",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "id": "5ce480d4-94f5-4bc9-a741-9fec69c56717",
+   "name": "Set YouTube Thumbnail",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3380,
+    1220
+   ],
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "credentials": {
+    "youTubeOAuth2Api": {
+     "id": "PbRPsrIIPWAb2r10",
+     "name": "YouTube account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "command": "=rm -rf {{ $('Prepare Job').first().json.jobDir }} && echo \"Done. Video folder on your Mac: ~/Mero/developer-assistant/n8n/novel-videos/{{ $('Prepare Job').first().json.jobId }}\""
+   },
+   "id": "e05e8378-0b32-4aec-ae31-2324e11b177f",
+   "name": "Clean Up Temp Files",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    3620,
+    1320
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "content": "## Novel to story video\nPaste a chapter link in the form, get a narrated MP4: Gemini splits the chapter into scenes and writes the narration, every scene is drawn, a voice reads it, ffmpeg renders it with subtitles and a slow camera drift.\n\n**Same faces in every scene, and in every chapter**\nGemini keeps a *series bible* per novel: one fixed look per character and place, plus the story so far. Each character gets one reference portrait, and the local engine draws every scene from the portraits of the people in it. All of it lives in `~/Mero/developer-assistant/n8n/novel-series/<novel>/` (`bible.json`, `characters/<style>/<id>.png`). Don't like a face? Delete its portrait and it is redrawn next time, or put your own picture at `characters/<id>.png`.\n\n**Before the first run**\n1. Image engine, pick one in the form:\n   - *Local ComfyUI* (best): run `comfyui/setup.sh` once on the Mac (installs ComfyUI, the GGUF nodes and FLUX.2 klein 4B, about 9 GB), then `comfyui/start.sh` whenever you make videos. n8n reaches it at `http://host.docker.internal:8188`.\n   - *Pollinations*: nothing to install. Free tier: one picture every 45 s, at most 1024x576, a small logo in a corner, and no reference pictures, so faces vary more.\n2. Gemini: the same free *Google Gemini(PaLM) Api* credential as the manga workflow.\n3. YouTube (only if you upload): the same *YouTube OAuth2* credential.\n4. Publish the workflow, then open the form: `http://localhost:5678/form/novel-video`\n\n**Output**: `~/Mero/developer-assistant/n8n/novel-videos/<job>/` with the MP4, .srt captions, script.txt (narration and picture prompts), youtube.txt (with links to the original chapters) and thumbnail.jpg.\n\nThe code nodes are built from `n8n/workflows/novel-video/*.js` by `build.js`: edit those files, rebuild and re-import, or your edits in the editor are lost on the next build.",
+    "width": 760,
+    "height": 560,
+    "color": 4
+   },
+   "id": "421df4b2-1883-4fd4-af19-8cdc5f4bea3b",
+   "name": "Setup Notes",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    220,
+    -300
+   ]
+  },
+  {
+   "parameters": {
+    "content": "### 1. Fetch the novel\nDownload the chapter (and the next ones), pull out the story text; if the site blocks it, Jina Reader fetches it. Load the series bible from earlier chapters.",
+    "width": 3640,
+    "height": 300,
+    "color": 7
+   },
+   "id": "c440623e-29ab-4a21-a8fd-eb34f020e1fe",
+   "name": "Row 1 Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    220,
+    260
+   ]
+  },
+  {
+   "parameters": {
+    "content": "### 2. Gemini writes the scenes and the voice reads them\nOne Gemini call sees the chapters and the bible: it adds new characters (old ones stay unchanged), splits the story into scenes and writes the narration. Each segment is voiced by Gemini TTS (free) or the local Kokoro server.",
+    "width": 3640,
+    "height": 460,
+    "color": 7
+   },
+   "id": "fe5f9ae8-c60d-4649-a954-dce473022ebe",
+   "name": "Row 2 Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    220,
+    640
+   ]
+  },
+  {
+   "parameters": {
+    "content": "### 3. Draw, render, save, upload\nPortraits for new characters, then one picture per scene drawn from those portraits (ComfyUI) or from the written looks (Pollinations). Then the video: each picture fills the screen with a slow camera drift, subtitles burned in.",
+    "width": 3640,
+    "height": 420,
+    "color": 7
+   },
+   "id": "a90a3293-17ce-4875-a47b-45bccab03929",
+   "name": "Row 3 Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    220,
+    1110
+   ]
+  }
+ ],
+ "connections": {
+  "Novel Form": {
+   "main": [
+    [
+     {
+      "node": "Prepare Job",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prepare Job": {
+   "main": [
+    [
+     {
+      "node": "Create Job Folders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create Job Folders": {
+   "main": [
+    [
+     {
+      "node": "Restore Job",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Restore Job": {
+   "main": [
+    [
+     {
+      "node": "Job to File",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Job to File": {
+   "main": [
+    [
+     {
+      "node": "Save Job File",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save Job File": {
+   "main": [
+    [
+     {
+      "node": "Fetch Chapters",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch Chapters": {
+   "main": [
+    [
+     {
+      "node": "Read Story",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Story": {
+   "main": [
+    [
+     {
+      "node": "Story to Text",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Story to Text": {
+   "main": [
+    [
+     {
+      "node": "Build Gemini Request",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Gemini Request": {
+   "main": [
+    [
+     {
+      "node": "Choose Model",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Choose Model": {
+   "main": [
+    [
+     {
+      "node": "Wait Before Next Round?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait 1 Minute": {
+   "main": [
+    [
+     {
+      "node": "Gemini: Write Script",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gemini: Write Script": {
+   "main": [
+    [
+     {
+      "node": "Parse Script",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Choose Model",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse Script": {
+   "main": [
+    [
+     {
+      "node": "Gemini Voice?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gemini Audio to File": {
+   "main": [
+    [
+     {
+      "node": "Save Audio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Kokoro: Narrate Segment": {
+   "main": [
+    [
+     {
+      "node": "Save Audio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save Audio": {
+   "main": [
+    [
+     {
+      "node": "Build Image Plan",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Image Plan": {
+   "main": [
+    [
+     {
+      "node": "Image Plan to File",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Image Plan to File": {
+   "main": [
+    [
+     {
+      "node": "Save Image Plan",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save Image Plan": {
+   "main": [
+    [
+     {
+      "node": "Draw Scenes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Draw Scenes": {
+   "main": [
+    [
+     {
+      "node": "Build Render Plan",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Render Plan": {
+   "main": [
+    [
+     {
+      "node": "Plan to File",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan to File": {
+   "main": [
+    [
+     {
+      "node": "Save Render Plan",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save Render Plan": {
+   "main": [
+    [
+     {
+      "node": "Render Video (ffmpeg)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Render Video (ffmpeg)": {
+   "main": [
+    [
+     {
+      "node": "Render Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Render Result": {
+   "main": [
+    [
+     {
+      "node": "Upload to YouTube?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Final Video": {
+   "main": [
+    [
+     {
+      "node": "Upload to YouTube",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload to YouTube": {
+   "main": [
+    [
+     {
+      "node": "Read Thumbnail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Thumbnail": {
+   "main": [
+    [
+     {
+      "node": "Set YouTube Thumbnail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Set YouTube Thumbnail": {
+   "main": [
+    [
+     {
+      "node": "Clean Up Temp Files",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait Before Next Round?": {
+   "main": [
+    [
+     {
+      "node": "Wait 1 Minute",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Gemini: Write Script",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gemini Voice?": {
+   "main": [
+    [
+     {
+      "node": "Gemini: Narrate Segment",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Kokoro: Narrate Segment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gemini: Narrate Segment": {
+   "main": [
+    [
+     {
+      "node": "Gemini Audio to File",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Kokoro: Narrate Segment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload to YouTube?": {
+   "main": [
+    [
+     {
+      "node": "Read Final Video",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Clean Up Temp Files",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "binaryMode": "separate",
+  "saveManualExecutions": true
+ },
+ "pinData": {},
+ "meta": {
+  "templateCredsSetupCompleted": true
+ },
+ "tags": []
+}
