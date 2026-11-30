@@ -19,3 +19,21 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+*.bak-*
+
+# n8n data: the database holds the encrypted credentials
+n8n/database.sqlite*
+n8n/storage/
+
+# Video pipeline output and inputs (manga and novel workflows)
+n8n/manga-videos/
+n8n/novel-videos/
+n8n/novel-series/
+n8n/music/
+
+# Large or third-party binaries in n8n/bin (static ffmpeg build, Apple's Kohinoor font)
+# and the ambient pad that make-ambient-pad.js generates
+n8n/bin/ffmpeg
+n8n/bin/ffprobe
+n8n/bin/fonts/
+n8n/bin/ambient-pad.m4a
